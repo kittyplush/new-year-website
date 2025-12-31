@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #e0c3ff);
+      overflow: hidden;
+      color: #333;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #ff4f9a;
+      margin-bottom: 10px;
+      animation: pop 1s ease;
+    }
+
+    .name {
+      font-size: 1.6rem;
+      color: #ff85b3;
+    }
+
+    .year {
+      font-size: 3rem;
+      color: white;
+      text-shadow: 0 0 10px #ff9acb, 0 0 25px #ff6fb1, 0 0 50px #ff4f9a;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    p { max-width: 420px; }
+
+    button {
+      background: #ff4f9a;
+      border: none;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #6a1b9a;
+      display: none;
+    }
+
+    .heart, .sparkle {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .heart {
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 5s linear forwards;
+    }
+
+    .sparkle {
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    @keyframes sparkle {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(2); opacity: 0; }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffb3d9; }
+      to { text-shadow: 0 0 40px #ff4f9a; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c65c8f6c7.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Happy New Year 🎀</h1>
+  <div class="name">Ma May Pearl</div>
+  <div class="year">2026</div>
+
+  <p>A brand new year full of love, softness, and joy ✨</p>
+
+  <button id="magicBtn">Tap for New Year Magic ✨</button>
+
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+  const messages = [
+    "You deserve gentle happiness 🌸",
+    "This year is for you 💖",
+    "More joy, less pressure ✨",
+    "Soft heart, strong soul 🎀",
+    "Beautiful things are coming 💫"
+  ];
+
+  const btn = document.getElementById('magicBtn');
+  const msg = document.getElementById('message');
+  const music = document.getElementById('bgm');
+
+  btn.addEventListener('click', () => {
+    music.play().catch(()=>{});
+
+    msg.style.display = 'block';
+    msg.textContent = messages[Math.floor(Math.random() * messages.length)];
+
+    for (let i = 0; i < 20; i++) createHeart();
+    for (let i = 0; i < 15; i++) createSparkle();
+  });
+
+  function createHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💖','🎀','🌸','✨'][Math.floor(Math.random()*4)];
+    h.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }
+
+  function createSparkle() {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * window.innerWidth + 'px';
+    s.style.top = Math.random() * window.innerHeight + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1500);
+  }
+</script>
+
+</body>
+</html>
